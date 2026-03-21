@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}">
+    <title>{% block title %} mini project {% endblock %}</title>
+    
+</head>
+<body>
+    <header class="header">
+        <a href="{{url_for('home')}}">Home</a>
+        <a href="{{url_for('about')}}">About</a>
+        <a href="{{url_for('submit')}}">Feedback</a>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div >
+                <p style="color: green; margin-left: 20px;">{{ message }}</p>  
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </main>
+
+    <div class="container">
+        {% block content %} {% endblock %}
+    </div>
+</body>
+</html>
